@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b32">
+<title>FaithPath — Bible & Prayer</title>
+<style>
+:root{--green:#183b32;--green2:#285b49;--gold:#e5b95c;--cream:#f7f4ec;--paper:#fffdf8;--ink:#25332d;--muted:#718078;--line:#e7e2d7}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#16372f,#32644c);color:white;padding:25px 18px 22px}
+.wrap{max-width:1050px;margin:auto}header .brand{font-size:13px;letter-spacing:3px;color:#e9d49d;font-weight:800}header h1{font:700 clamp(27px,5vw,42px)/1.1 Georgia,serif;margin:9px 0}header p{margin:0;color:#e0e9e2}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:#fffdf8;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:0;background:#f0eee6;color:var(--green);padding:10px 14px;border-radius:22px;font-weight:700;cursor:pointer}
+nav button.active{background:var(--green);color:white}
+main{max-width:1050px;margin:22px auto;padding:0 14px 50px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;margin:0 0 16px;box-shadow:0 5px 20px #1d38200a}
+h2,h3{font-family:Georgia,serif;color:var(--green);line-height:1.2}h2{font-size:27px;margin:0 0 12px}h3{font-size:21px;margin:0 0 8px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green2);font-weight:800}
+.verse{font:20px/1.65 Georgia,serif;margin:12px 0}.ref{color:var(--muted);font-weight:700}
+button,.btn{cursor:pointer} .primary{border:0;background:var(--green);color:white;padding:11px 16px;border-radius:11px;font-weight:700}.secondary{border:1px solid var(--line);background:white;color:var(--green);padding:10px 13px;border-radius:10px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9d6cc;border-radius:10px;background:white;color:var(--ink);font:inherit;margin:5px 0 12px}
+label{font-weight:700;font-size:14px;color:var(--green)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.small{font-size:13px;color:var(--muted)}
+#passage{font:18px/1.8 Georgia,serif;white-space:pre-wrap}.verse-line{margin:0 0 10px}.verse-num{font:700 12px system-ui;color:#a17b2e;vertical-align:super;margin-right:5px}
+.bookmark{color:#a17b2e}.option{display:block;text-align:left;width:100%;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink)}
+.option:focus,.option:hover{border-color:var(--green2)}.option.correct{background:#e6f3e8;border-color:#4c9a61}.option.wrong{background:#fae9e5;border-color:#c86d5d}
+.stat{font-size:26px;font-weight:800;color:var(--green)}.prayer{font:18px/1.7 Georgia,serif}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(min-width:760px){main{padding-left:20px;padding-right:20px}.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">✦ FAITHPATH</div><h1>Grow in the Word.</h1><p>Your Bible reading, prayer life and faith journey — in one place.</p></div></header>
+<nav id="tabs">
+<button class="active" data-tab="home">Home</button><button data-tab="bible">📖 Bible</button><button data-tab="prayer">🙏 Daily prayer</button><button data-tab="quiz">✦ Bible quiz</button><button data-tab="plan">Reading plan</button><button data-tab="saved">My saved items</button><button data-tab="notes">Notes</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="hero-grid">
+<div class="card"><div class="eyebrow">Verse of the day</div><h2 id="dailyRef">Proverbs 3:5</h2><p class="verse" id="dailyVerse">Trust in the LORD with all thine heart; and lean not unto thine own understanding.</p><p class="small">King James Version (KJV)</p><button class="secondary" onclick="saveVerse()">☆ Save verse</button></div>
+<div class="card"><div class="eyebrow">Your faith journey</div><h3>Little steps, every day.</h3><div class="grid"><div><div class="stat" id="savedCount">0</div><div class="small">Saved verses</div></div><div><div class="stat" id="noteCount">0</div><div class="small">Personal notes</div></div></div><p class="small">Your saved items and notes stay in this browser on this device.</p><button class="primary" onclick="showTab('bible')">Start reading →</button></div>
+</div>
+<div class="card"><div class="eyebrow">Today's encouragement</div><h2>God is with you, one day at a time.</h2><p>Take a quiet moment. Read a passage slowly, think about what it means, and speak honestly with God in prayer.</p><button class="secondary" onclick="showTab('prayer')">Open today's prayer</button></div>
+<div class="card"><h3>Explore the Bible</h3><p>From Genesis to Revelation, choose any book and chapter. The reader loads KJV text when you are online.</p><button class="primary" onclick="showTab('bible')">Explore all 66 books</button></div>
+</section>
+
+<section id="bible" class="panel">
+<div class="card"><div class="eyebrow">The Holy Bible · 66 books</div><h2>Read the Bible</h2><p class="small">Choose a book and chapter. An internet connection is needed to load the full chapter text.</p>
+<div class="grid"><div><label for="book">Book</label><select id="book"></select></div><div><label for="chapter">Chapter</label><select id="chapter"></select></div></div>
+<div class="row"><button class="primary" onclick="loadChapter()">Read chapter</button><button class="secondary" onclick="changeChapter(-1)">← Previous</button><button class="secondary" onclick="changeChapter(1)">Next →</button></div>
+<p id="loadStatus" class="small" aria-live="polite"></p></div>
+<div class="card"><h3 id="passageTitle">Genesis 1</h3><div id="passage">Choose a book and chapter, then tap “Read chapter”.</div></div>
+</section>
+
+<section id="prayer" class="panel">
+<div class="card"><div class="eyebrow">Pause · Reflect · Pray</div><h2>Daily prayer</h2><p class="small">Choose what is on your heart to receive a prayer prompt.</p>
+<label for="prayerTopic">What would you like to pray about?</label><select id="prayerTopic"><option value="strength">Strength and courage</option><option value="thanks">Thanksgiving</option><option value="peace">Peace and worry</option><option value="guidance">Guidance and wisdom</option><option value="family">Family and friends</option><option value="forgiveness">Forgiveness</option><option value="school">School and learning</option></select>
+<button class="primary" onclick="makePrayer()">Create my prayer</button><div class="card" style="margin-top:16px;background:#f8f5eb"><div class="eyebrow">A prayer for today</div><p class="prayer" id="prayerText">Heavenly Father, thank You for this new day. Help me to walk in Your love, make wise choices, and show kindness to everyone I meet. Give me a listening heart and the courage to do what is right. In Jesus’ name, Amen.</p><button class="secondary" onclick="copyPrayer()">Copy prayer</button></div>
+</div>
+<div class="card"><h3>Simple prayer guide</h3><ol><li><b>Praise:</b> Tell God what you appreciate about Him.</li><li><b>Thanks:</b> Name the blessings you are thankful for.</li><li><b>Ask:</b> Share your needs and the needs of others.</li><li><b>Listen:</b> Spend a quiet moment reflecting on Scripture.</li></ol></div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="card"><div class="eyebrow">Test what you know</div><h2>Bible quiz</h2><p>Answer 10 questions from different parts of the Bible. Your score appears at the end.</p><div class="row"><div><div class="stat" id="quizProgress">0/10</div><div class="small">Questions answered</div></div><div><div class="stat" id="quizScore">—</div><div class="small">Current score</div></div></div><div id="quizArea"></div><button class="primary" id="restartQuiz" onclick="startQuiz()">Restart quiz</button></div>
+</section>
+
+<section id="plan" class="panel">
+<div class="card"><div class="eyebrow">Build a steady habit</div><h2>7-day Bible reading plan</h2><p>Start with a short journey through key Bible passages. Tick each day when you finish.</p><div id="planList"></div><p class="small">Your progress is saved on this device.</p></div>
+<div class="card"><h3>Want to read the whole Bible?</h3><p>There are 1,189 chapters in the Bible. A one-year plan averages about 3–4 chapters each day. You can use the Bible reader to choose your next chapters.</p><button class="primary" onclick="showTab('bible')">Go to Bible reader</button></div>
+</section>
+
+<section id="saved" class="panel"><div class="card"><div class="eyebrow">Your collection</div><h2>Saved verses</h2><div id="savedList">No saved verses yet. Save a verse from the Bible reader or home page.</div></div></section>
+<section id="notes" class="panel"><div class="card"><div class="eyebrow">Write and reflect</div><h2>My Bible notes</h2><label for="noteTitle">Note title</label><input id="noteTitle" placeholder="e.g. What I learned today"><label for="noteBody">Your reflection</label><textarea id="noteBody" rows="5" placeholder="Write your thoughts, prayer points or questions..."></textarea><button class="primary" onclick="addNote()">Save note</button></div><div class="card"><h3>Previous notes</h3><div id="notesList">No notes saved yet.</div></div></section>
+</main>
+<footer>FaithPath · A simple companion for reading, prayer and reflection.<br>Scripture text in the reader uses the public-domain King James Version (KJV).</footer>
+<script>
+const books=[
+["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],
+["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='saved')renderSaved();if(id==='notes')renderNotes();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function setupBooks(){ $('book').innerHTML=books.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');$('book').addEventListener('change',updateChapters);updateChapters()}
+function updateChapters(){let n=books[+$('book').value][1];$('chapter').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}
+function loadChapter(){let name=books[+$('book').value][0],ch=+$('chapter').value;$('passageTitle').textContent=name+' '+ch;$('loadStatus').textContent='Loading chapter…';$('passage').textContent='Please wait…';fetch(`https://bible-api.com/${encodeURIComponent(name+' '+ch)}?translation=kjv`).then(r=>{if(!r.ok)throw Error('Could not load this chapter');return r.json()}).then(data=>{$('passage').innerHTML=data.verses.map(v=>`<p class="verse-line"><sup class="verse-num">${v.verse}</sup>${escapeHTML(v.text.trim())}</p>`).join('');$('loadStatus').textContent='Loaded · King James Version';$('passageTitle').textContent=data.reference}).catch(()=>$('loadStatus').textContent='Could not load the chapter. Check your internet connection and try again.')}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function changeChapter(d){let c=+$('chapter').value+d;if(c<1){let b=+$('book').value;if(b===0)return;$('book').value=b-1;updateChapters();c=books[b-1][1]}else if(c>books[+$('book').value][1]){let b=+$('book').value;if(b===books.length-1)return;$('book').value=b+1;updateChapters();c=1}$('chapter').value=c;loadChapter()}
+const daily=[['Proverbs 3:5','Trust in the LORD with all thine heart; and lean not unto thine own understanding.'],['Psalm 23:1','The LORD is my shepherd; I shall not want.'],['Philippians 4:13','I can do all things through Christ which strengtheneth me.'],['Psalm 119:105','Thy word is a lamp unto my feet, and a light unto my path.'],['Matthew 5:16','Let your light so shine before men, that they may see your good works.'],['Isaiah 41:10','Fear thou not; for I am with thee: be not dismayed; for I am thy God.'],['1 John 4:19','We love him, because he first loved us.']];
+let today=new Date(),dayIndex=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%daily.length;
+$('dailyRef').textContent=daily[dayIndex][0];$('dailyVerse').textContent=daily[dayIndex][1];
+function saveVerse(){let a=get('fp_saved',[]),v={ref:$('dailyRef').textContent,text:$('dailyVerse').textContent};if(!a.some(x=>x.ref===v.ref&&x.text===v.text)){a.unshift(v);put('fp_saved',a)}updateStats();alert('Verse saved!')}
+function renderSaved(){let a=get('fp_saved',[]);$('savedList').innerHTML=a.length?a.map((v,i)=>`<div class="card"><b>${escapeHTML(v.ref)}</b><p class="verse">${escapeHTML(v.text)}</p><button class="secondary" onclick="removeSaved(${i})">Remove</button></div>`).join(''):'No saved verses yet.'}
+function removeSaved(i){let a=get('fp_saved',[]);a.splice(i,1);put('fp_saved',a);renderSaved();updateStats()}
+function updateStats(){$('savedCount').textContent=get('fp_saved',[]).length;$('noteCount').textContent=get('fp_notes',[]).length}
+const prayers={strength:'Heavenly Father, when I feel weak or afraid, remind me that I do not walk alone. Give me courage to face today, patience when things are difficult, and strength to do what is right. Help me trust You step by step. In Jesus’ name, Amen.',thanks:'Father, thank You for the gift of life, for the people who care for me, and for the blessings I sometimes overlook. Teach me to have a grateful heart in every situation and to share Your kindness with others. In Jesus’ name, Amen.',peace:'Loving Father, quiet my worried thoughts and help me place my concerns in Your hands. Give me wisdom for what I can change and peace about what I cannot. Help me rest in Your care. In Jesus’ name, Amen.',guidance:'Lord, guide my decisions today. Give me wisdom to recognise what is right, humility to learn, and courage to follow a good path. Let Your Word shape my thoughts and actions. In Jesus’ name, Amen.',family:'Heavenly Father, please watch over my family and friends. Bring comfort where there is sadness, healing where there is hurt, and understanding where there is disagreement. Help me show them love through my actions. Amen.',forgiveness:'Merciful Father, I admit the ways I have fallen short. Please forgive me, help me make things right, and teach me to forgive others. Give me a humble heart that keeps growing in love. In Jesus’ name, Amen.',school:'God of wisdom, help me learn with focus and curiosity. Give me discipline to prepare, courage to ask questions, and honesty in my work. Help me use what I learn to serve others. Amen.'};
+function makePrayer(){$('prayerText').textContent=prayers[$('prayerTopic').value]}
+function copyPrayer(){navigator.clipboard?.writeText($('prayerText').textContent).then(()=>alert('Prayer copied.')).catch(()=>alert('Select and copy the prayer text.'))}
+const questions=[
+['Who built the ark?',['Moses','Noah','Abraham','David'],1,'Genesis 6–7 tells how Noah built the ark.'],
+['Where was Jesus born?',['Nazareth','Jerusalem','Bethlehem','Jericho'],2,'Jesus was born in Bethlehem (Matthew 2:1).'],
+['Who led the Israelites out of Egypt?',['Joshua','Moses','Aaron','Samuel'],1,'God called Moses to lead Israel out of Egypt.'],
+['What is the first book of the Bible?',['Exodus','Psalms','Genesis','Matthew'],2,'Genesis begins the Bible.'],
+['Who defeated Goliath?',['Solomon','David','Saul','Jonathan'],1,'David defeated Goliath with a sling and a stone (1 Samuel 17).'],
+['How many disciples did Jesus choose as apostles?',['Seven','Ten','Twelve','Fourteen'],2,'Jesus appointed twelve apostles.'],
+['Who was swallowed by a great fish?',['Jonah','Job','Peter','Elijah'],0,'Jonah 1 describes Jonah and the great fish.'],
+['What is the last book of the Bible?',['Jude','Acts','Hebrews','Revelation'],3,'Revelation is the final book of the Bible.'],
+['Which queen visited Solomon to test his wisdom?',['Queen Esther','Queen of Sheba','Queen Mary','Queen Jezebel'],1,'The Queen of Sheba visited Solomon (1 Kings 10).'],
+['What did Jesus turn water into at Cana?',['Oil','Milk','Wine','Bread'],2,'Jesus’ first recorded sign at Cana was turning water into wine (John 2).']];
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;answered=false;drawQuestion()}
+function drawQuestion(){let q=questions[qi];$('quizProgress').textContent=qi+'/10';$('quizScore').textContent=score;$('quizArea').innerHTML=`<h3 style="margin-top:20px">Question ${qi+1} of 10</h3><p><b>${q[0]}</b></p><div id="choices">${q[1].map((x,i)=>`<button class="option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('')}</div><p id="feedback" class="small"></p><button class="primary" id="nextQ" style="display:none" onclick="nextQuestion()">${qi===9?'See results':'Next question →'}</button>`}
+function answerQuiz(i){if(answered)return;answered=true;let q=questions[qi];if(i===q[2])score++;document.querySelectorAll('#choices button').forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');else if(j===i)b.classList.add('wrong')});$('feedback').textContent=(i===q[2]?'That’s right! ':'Not quite. ')+q[3];$('quizScore').textContent=score;$('quizProgress').textContent=(qi+1)+'/10';$('nextQ').style.display='inline-block'}
+function nextQuestion(){if(qi<9){qi++;answered=false;drawQuestion()}else{$('quizArea').innerHTML=`<h3>Quiz complete!</h3><div class="stat">${score}/10</div><p>${score>=8?'Excellent work! Keep growing in the Word.':score>=5?'Good effort! Review the passages and try again.':'Keep learning — every question is a chance to grow.'}</p>`;$('quizProgress').textContent='10/10';$('restartQuiz').textContent='Try again'}}
+const readings=[['Day 1 · The beginning','Genesis 1–2','Creation and the beginning of humanity.'],['Day 2 · The first family','Genesis 3–4','The fall and the story of Cain and Abel.'],['Day 3 · God calls Abraham','Genesis 12, 15','Faith and God’s promise.'],['Day 4 · Moses and the Exodus','Exodus 3–4, 12','God calls Moses and delivers Israel.'],['Day 5 · The Ten Commandments','Exodus 19–20','God gives Israel His commandments.'],['Day 6 · A shepherd becomes king','1 Samuel 16–17','David trusts God when facing Goliath.'],['Day 7 · The life of Jesus','Luke 2, 15','Jesus’ birth and a parable about God’s love.']];
+function renderPlan(){let done=get('fp_plan',[]);$('planList').innerHTML=readings.map((r,i)=>`<label style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)"><input type="checkbox" style="width:20px;margin:4px 0" ${done.includes(i)?'checked':''} onchange="togglePlan(${i},this.checked)"><span><b>${r[0]}</b><br><span class="ref">${r[1]}</span><br><span class="small">${r[2]}</span></span></label>`).join('')}
+function togglePlan(i,on){let a=get('fp_plan',[]);a=on?[...new Set([...a,i])]:a.filter(x=>x!==i);put('fp_plan',a)}
+function addNote(){let t=$('noteTitle').value.trim(),b=$('noteBody').value.trim();if(!t||!b){alert('Please enter a title and your note.');return}let a=get('fp_notes',[]);a.unshift({t,b,date:new Date().toLocaleDateString()});put('fp_notes',a);$('noteTitle').value='';$('noteBody').value='';renderNotes();updateStats();alert('Note saved.')}
+function renderNotes(){let a=get('fp_notes',[]);$('notesList').innerHTML=a.length?a.map((n,i)=>`<div class="card"><b>${escapeHTML(n.t)}</b><div class="small">${escapeHTML(n.date)}</div><p>${escapeHTML(n.b).replace(/\n/g,'<br>')}</p><button class="secondary" onclick="deleteNote(${i})">Delete</button></div>`).join(''):'No notes saved yet.'}
+function deleteNote(i){let a=get('fp_notes',[]);a.splice(i,1);put('fp_notes',a);renderNotes();updateStats()}
+setupBooks();renderPlan();startQuiz();updateStats();
+</script>
+</body>
+</html>
