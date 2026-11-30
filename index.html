@@ -125,5 +125,16 @@ function renderNotes(){let a=get('fp_notes',[]);$('notesList').innerHTML=a.lengt
 function deleteNote(i){let a=get('fp_notes',[]);a.splice(i,1);put('fp_notes',a);renderNotes();updateStats()}
 setupBooks();renderPlan();startQuiz();updateStats();
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("FaithPath offline support enabled"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
 </body>
 </html>
